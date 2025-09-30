@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sales Report</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+</head>
+<body>
+  <h2>Sales Report</h2>
+
+  <canvas id="salesChart"></canvas>
+
+  <script>
+    const ctx = document.getElementById('salesChart').getContext('2d');
+    const salesChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: {{ months|safe }},  // Django passes list here
+        datasets: [{
+          label: 'Monthly Sales',
+          data: {{ sales|safe }},
+          borderColor: 'rgba(255, 99, 132, 1)',
+          backgroundColor: 'rgba(255, 99, 132, 0.2)',
+          tension: 0.4,  // smooth curve
+          fill: false,
+        }]
+      },
+      options: {
+        plugins: {
+          legend: {
+            display: true,
+            labels: {
+              color: 'black'
+            },
+            title: {
+              display: true,
+              text: 'Sales Data',
+              align: 'center'
+            }
+          }
+        },
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

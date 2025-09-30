@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multi Dataset Sales Report</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>Line Chart with Multiple Datasets</h2>
+
+  <canvas id="multiChart"></canvas>
+
+  
+
+  <script>
+    const ctx = document.getElementById('multiChart').getContext('2d');
+    const multiChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: {{ months|safe }},
+        datasets: [
+          {
+            label: 'Dataset 1',
+            data: {{ dataset1|safe }},
+            borderColor: 'rgba(255, 99, 132, 1)',
+            backgroundColor: 'rgba(255, 99, 132, 0.5)',
+            fill: true,
+            pointBackgroundColor: 'white',
+            pointBorderColor: 'rgba(255, 99, 132, 1)',
+            pointBorderWidth: 2,
+            tension: 0.4
+          },
+          {
+            label: 'Dataset 2',
+            data: {{ dataset2|safe }},
+            borderColor: 'rgba(54, 162, 235, 1)',
+            backgroundColor: 'rgba(54, 162, 235, 0.3)',
+            fill: true,
+            pointBackgroundColor: 'white',
+            pointBorderColor: 'rgba(54, 162, 235, 1)',
+            pointBorderWidth: 2,
+            tension: 0.4
+          }
+        ]
+      },
+      options: {
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+            labels: {
+              color: 'black'
+            }
+          }
+        },
+        responsive: true,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
+        stacked: false,
+        scales: {
+          y: {
+            beginAtZero: false
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -42,7 +42,7 @@
         <i class="menu-icon bi bi-box-seam"></i><span class="menu-text">Products</span>
       </a>
       <div class="collapse submenu" id="menuProducts" data-bs-parent=".menu">
-        <a href="{% url 'products:add' %}">Add Product</a>
+        <a href="{% url 'products:add_product' %}">Add Product</a>
         <a href="{% url 'products:list' %}">List Products</a>
         <a href="{% url 'products:add_category' %}">Add Category</a>
       </div>
@@ -87,7 +87,8 @@
       <div class="collapse submenu" id="menuLogs" data-bs-parent=".menu">
         <a href="{% url 'logs:daily' %}">Daily Logs</a>
         <a href="{% url 'logs:monthly' %}">Monthly Logs</a>
-        <a href="{% url 'reports:monthly' %}">Monthly Reports</a>
+        <a href="{% url 'reports:sales_report' %}">Monthly Reports</a>
+        <a href="{% url 'reports:sales_report2' %}">Monthly Reports2</a>
       </div>
 
       <!-- Ledger -->

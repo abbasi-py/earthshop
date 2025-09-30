@@ -31,18 +31,18 @@ def add_product(request):
 
 def product_list(request):
     products = Product.objects.all()
-    return render(request, 'product/product_list.html', {'products': products})
+    return render(request, 'products/product_list.html', {'products': products})
 
 def update_product(request, pk):
     product = get_object_or_404(Product, pk=pk)
     if request.method == "POST":
-        form = ProductForm(request.POST, instance=product)
+        form = ProductForm(request.POST, instance=products)
         if form.is_valid():
             form.save()
-            return redirect('products:product_list')
+            return redirect('products:products_list')
     else:
         form = ProductForm(instance=product)
-    return render(request, 'product/update_product.html', {'form': form})
+    
 
 def delete_product(request, pk):
     product = get_object_or_404(Product, pk=pk)

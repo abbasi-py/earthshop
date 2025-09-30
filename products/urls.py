@@ -7,7 +7,7 @@ urlpatterns = [
     # Categories
     path('add-category/', views.add_category, name='add_category'),
     path('categories/', views.category_list, name='category_list'),
-
+    path("", views.product_list, name="list"), 
     # Products
     path('add-product/', views.add_product, name='add_product'),
     path('list/', views.product_list, name='product_list'),
